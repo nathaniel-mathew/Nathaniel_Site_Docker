@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Thank You — Nathaniel Mathew{% endblock %}
+
+{% block content %}
+    <section class="card">
+      <h1>Thanks for reaching out!</h1>
+      <p>Your message was received. I'll get back to you via the email you provided.</p>
+      <p><a class="cta" href="{{ url_for('index') }}">Back to Home</a></p>
+    </section>
+{% endblock %}

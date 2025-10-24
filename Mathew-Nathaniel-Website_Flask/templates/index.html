@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Nathaniel Mathew — Personal Site{% endblock %}
+
+{% block content %}
+    <section class="hero">
+      <div class="card">
+        <h1>Hi, I'm Nathaniel.</h1>
+        <p>MSIS candidate at Indiana University's Kelley School of Business ('26). I work at the intersection of information systems, analytics, and governance, with hands-on experience in NIST CSF 2.0 gap analysis, privacy policy updates, and product/design collaboration.</p>
+        <p>Previously, I built UI flows and resource-leveling logic as a Business Analyst Intern at Quartiz Consulting, and I've tutored finance to 45+ students as a Peer Tutor.</p>
+        <a class="cta" href="{{ url_for('projects') }}">See my projects</a>
+      </div>
+      <img class="card" src="{{ url_for('static', filename='images/headshot.jpg') }}" alt="Headshot of Nathaniel Mathew">
+    </section>
+
+    <section class="grid two" style="margin-top:16px">
+      <div class="card">
+        <h2>Quick facts</h2>
+        <div class="kv"><div class="k">Location</div><div>Great Falls, VA</div></div>
+        <div class="kv"><div class="k">Email</div><div><a href="mailto:natmath@iu.com">natmath@iu.com</a></div></div>
+        <div class="kv"><div class="k">LinkedIn</div><div><a href="https://linkedin.com/in/nathaniel-mathew">linkedin.com/in/nathaniel-mathew</a></div></div>
+        <div class="kv"><div class="k">Focus</div><div>IS, Ops, Analytics; Security & Privacy</div></div>
+      </div>
+      <div class="card">
+        <h2>Skills</h2>
+        <p><span class="badge">Python</span> <span class="badge">R</span> <span class="badge">SQL</span> <span class="badge">C#</span> <span class="badge">Excel</span> <span class="badge">Wireframing</span> <span class="badge">Functional Specs</span> <span class="badge">Meeting Management</span></p>
+      </div>
+    </section>
+{% endblock %}

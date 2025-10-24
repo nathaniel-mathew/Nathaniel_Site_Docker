@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — Nathaniel Mathew{% endblock %}
+
+{% block content %}
+    <section class="card">
+      <h1>Contact</h1>
+      <p>Want to chat about IS, analytics, governance, or product/design work? Send a note below or email <a href="mailto:natmath@iu.com">natmath@iu.com</a>.</p>
+      <form id="contactForm" action="{{ url_for('contact') }}" method="post" novalidate>
+        <div>
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" required aria-describedby="firstNameHelp">
+          <small class="hint" id="firstNameHelp">Required</small>
+        </div>
+        <div>
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" required aria-describedby="lastNameHelp">
+          <small class="hint" id="lastNameHelp">Required</small>
+        </div>
+        <div>
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required aria-describedby="emailHelp">
+          <small class="hint" id="emailHelp">Use a valid email (name@example.com)</small>
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" minlength="8" required aria-describedby="pwHelp">
+          <small class="hint" id="pwHelp">Minimum 8 characters</small>
+        </div>
+        <div>
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" required aria-describedby="cpwHelp">
+          <small class="hint" id="cpwHelp">Must match password</small>
+        </div>
+        <p id="formError" class="error" aria-live="assertive"></p>
+        <button class="cta" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="card" style="margin-top: 20px;">
+      <h2>Add New Project</h2>
+      <p>Add a new project to showcase your work:</p>
+      <form id="projectForm" action="{{ url_for('add_project') }}" method="post" novalidate>
+        <div>
+          <label for="projectTitle">Project Title</label>
+          <input id="projectTitle" name="title" type="text" required aria-describedby="titleHelp">
+          <small class="hint" id="titleHelp">Enter the project title</small>
+        </div>
+        <div>
+          <label for="projectDescription">Project Description</label>
+          <textarea id="projectDescription" name="description" rows="4" required aria-describedby="descHelp"></textarea>
+          <small class="hint" id="descHelp">Describe your project in detail</small>
+        </div>
+        <div>
+          <label for="imageFilename">Image Filename</label>
+          <input id="imageFilename" name="image_filename" type="text" required aria-describedby="imageHelp">
+          <small class="hint" id="imageHelp">Enter the filename of the image (e.g., project1.jpg). Make sure to place the image in the static/images folder.</small>
+        </div>
+        <p id="projectFormError" class="error" aria-live="assertive"></p>
+        <button class="cta" type="submit">Add Project</button>
+      </form>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  const pw = document.getElementById('password');
+  const cpw = document.getElementById('confirmPassword');
+  const err = document.getElementById('formError');
+  err.textContent='';
+  if (pw.value !== cpw.value) {
+    e.preventDefault();
+    err.textContent = 'Passwords do not match.';
+    cpw.focus();
+  }
+});
+
+document.getElementById('projectForm').addEventListener('submit', function(e) {
+  const title = document.getElementById('projectTitle');
+  const description = document.getElementById('projectDescription');
+  const imageFilename = document.getElementById('imageFilename');
+  const err = document.getElementById('projectFormError');
+  
+  err.textContent = '';
+  
+  if (!title.value.trim()) {
+    e.preventDefault();
+    err.textContent = 'Project title is required.';
+    title.focus();
+    return;
+  }
+  
+  if (!description.value.trim()) {
+    e.preventDefault();
+    err.textContent = 'Project description is required.';
+    description.focus();
+    return;
+  }
+  
+  if (!imageFilename.value.trim()) {
+    e.preventDefault();
+    err.textContent = 'Image filename is required.';
+    imageFilename.focus();
+    return;
+  }
+});
+</script>
+{% endblock %}

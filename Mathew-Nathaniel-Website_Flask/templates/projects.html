@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Projects — Nathaniel Mathew{% endblock %}
+
+{% block content %}
+    <section class="card">
+      <h1>My Projects</h1>
+      <p>Here are some of the projects I've worked on:</p>
+      
+      {% if projects %}
+        <table class="projects-table">
+          <thead>
+            <tr>
+              <th>Project Image</th>
+              <th>Title</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for project in projects %}
+            <tr>
+              <td class="project-image">
+                <img src="{{ url_for('static', filename='images/' + project.image_filename) }}" 
+                     alt="{{ project.title }}" 
+                     class="project-thumbnail"
+                     onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+              </td>
+              <td class="project-title">
+                <h3>{{ project.title }}</h3>
+              </td>
+              <td class="project-description">
+                <p>{{ project.description }}</p>
+                <small class="project-date">Created: {{ project.created_at }}</small>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No projects found. <a href="{{ url_for('contact') }}">Add a new project</a></p>
+      {% endif %}
+    </section>
+{% endblock %}
+
+{% block styles %}
+<style>
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.projects-table th,
+.projects-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  vertical-align: top;
+}
+
+.projects-table th {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+.project-image {
+  width: 150px;
+}
+
+.project-thumbnail {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+}
+
+.project-title h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.project-description p {
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.project-date {
+  color: #666;
+  font-style: italic;
+}
+
+.projects-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+@media (max-width: 768px) {
+  .projects-table {
+    font-size: 14px;
+  }
+  
+  .projects-table th,
+  .projects-table td {
+    padding: 10px 8px;
+  }
+  
+  .project-thumbnail {
+    width: 80px;
+    height: 80px;
+  }
+}
+</style>
+{% endblock %}

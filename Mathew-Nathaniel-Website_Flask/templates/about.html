@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}About — Nathaniel Mathew{% endblock %}
+
+{% block content %}
+    <article class="card">
+      <h1>About Me</h1>
+      <p>I'm a graduate student in the MSIS program at Indiana University, building toward a career that blends technology, operations, and governance. I enjoy turning ambiguous problems into structured plans—whether that's aligning a client to NIST CSF 2.0, clarifying privacy processes, or translating business needs into functional specs and UI flows.</p>
+      <p>Outside of class and client work, I stay active through tennis and soccer and relax with science-fiction books.</p>
+      <p>If you're interested in collaborating on data-driven products, security/privacy programs, or process design, <a href="{{ url_for('contact') }}">reach out here</a>.</p>
+    </article>
+{% endblock %}
